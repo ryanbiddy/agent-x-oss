@@ -2,6 +2,26 @@
 
 > Open-source social agents and automation for founders, operators, and comms teams.
 
+## Status and risk — read before running the automation app
+
+This project is **unmaintained** (last substantive work: March 2026) and the
+automation app carries risks you should weigh before running it:
+
+- **It logs into X with your username and password.** The app drives a real
+  browser through X's login flow using credentials you place in a `.env` file.
+  That file is gitignored, but a plaintext password on disk is still a
+  plaintext password on disk. Prefer `X_STORAGE_STATE` (an exported session)
+  over `X_USERNAME`/`X_PASSWORD` where you can.
+- **It scrapes and posts through DOM automation, not the X API.** Automated
+  access outside X's official API can violate the X Terms of Service and put
+  your account at risk of rate limiting, lockout, or suspension. Read X's
+  current terms and decide for yourself. Use a throwaway account first.
+- **CI covers linting and unit tests only.** Browser automation, X
+  authentication, and agent execution are not tested in CI.
+
+The prompt agents under `agents/` have none of these concerns — they are plain
+markdown system prompts you paste into a model.
+
 ## Two Ways To Use This Repo
 
 **Not a developer?**
